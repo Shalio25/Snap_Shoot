@@ -1,0 +1,27 @@
+:root { --primary: #6c5ce7; --bg: #0d0d11; --accent: #ff7675; }
+body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: white; text-align: center; margin: 0; padding: 20px; }
+
+.main-wrapper { max-width: 900px; margin: auto; }
+.booth-container { position: relative; width: 640px; height: 480px; border: 10px solid #2d2d37; border-radius: 25px; overflow: hidden; margin: auto; box-shadow: 0 0 40px rgba(108, 92, 231, 0.3); }
+video { width: 100%; height: 100%; transform: scaleX(-1); object-fit: cover; }
+
+#flash { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: white; opacity: 0; z-index: 20; pointer-events: none; }
+.flash-active { animation: flash-anim 0.3s ease-out; }
+@keyframes flash-anim { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+.timer { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 130px; color: #fab1a0; display: none; z-index: 30; }
+
+.panel { background: #1b1b22; padding: 20px; border-radius: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+select, button { padding: 12px; border-radius: 12px; border: none; background: #2d2d37; color: white; cursor: pointer; }
+#startBtn { grid-column: span 2; background: linear-gradient(135deg, var(--primary), #fd79a8); font-weight: bold; }
+
+.sticker-pack { background: #1b1b22; padding: 15px; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.sticker-item { width: 45px; cursor: pointer; transition: 0.2s; background: #2d2d37; border-radius: 8px; padding: 5px; }
+.sticker-item:hover { transform: scale(1.2); border: 2px solid #fd79a8; }
+
+.canvas-container { margin-top: 20px; border: 12px solid white; border-radius: 15px; display: inline-block; background: white; cursor: crosshair; }
+#mainCanvas { max-width: 100%; height: auto; display: block; }
+
+.btn-save { background: #00b894; font-weight: bold; padding: 15px 30px; color: white; }
+.btn-reset { background: #d63031; font-weight: bold; padding: 15px 30px; color: white; margin-left: 10px; }
+#drawModeBtn.active { background: #000000; border: 1px solid white; }
